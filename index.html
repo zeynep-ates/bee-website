@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bee by Vız Vız</title>
+    <meta name="description" content="A one-page bee information site with sections and image gallery." />
+
+    <style>
+        :root {
+            --bg: #e3edde;
+            --paper: #ffffff;
+            --paper2: #f6f8f4;
+            --cardbg: #f6f8f4;
+            --text: #111827;
+            --muted: #4b5563;
+            --line: #e5e7eb;
+            --accent: #f6c445;
+            /* honey */
+            --accent2: #22c55e;
+            /* soft green */
+            --shadow: 0 16px 40px rgba(17, 24, 39, .10);
+            --radius: 18px;
+            --radius2: 26px;
+            --max: 1100px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            background:
+                radial-gradient(1200px 800px at 12% 0%, rgba(245, 200, 80, .6), transparent 55%),
+                radial-gradient(1200px 800px at 88% 10%, rgba(140, 190, 210, .6), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            background-attachment: fixed;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 24px
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            z-index: 50;
+            background: rgba(247, 248, 251, .75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            letter-spacing: .2px;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, .9), transparent 40%),
+                linear-gradient(135deg, rgba(246, 196, 69, 1), rgba(34, 197, 94, .55));
+            box-shadow: 0 12px 24px rgba(17, 24, 39, .12);
+        }
+
+        .links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .links a:hover {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, .8);
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .85);
+            color: var(--text);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s transform, .2s background;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: #fff
+        }
+
+        .menu-btn {
+            display: none
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 16px;
+            padding: 22px 0 12px;
+        }
+
+        .card {
+            background: var(--cardbg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius2);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-main {
+            padding: 22px
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(246, 196, 69, .18);
+            border: 1px solid rgba(246, 196, 69, .35);
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 10px 0 8px;
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.15;
+            letter-spacing: -.6px;
+        }
+
+        .sub {
+            color: var(--muted);
+            max-width: 60ch;
+            margin: 0
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .btn.primary {
+            border-color: rgba(246, 196, 69, .55);
+            background: linear-gradient(135deg, rgba(246, 196, 69, 1), rgba(246, 196, 69, .65));
+        }
+
+        .btn.primary:hover {
+            background: linear-gradient(135deg, rgba(246, 196, 69, 1), rgba(246, 196, 69, .78))
+        }
+
+        .btn.primary span {
+            filter: saturate(1.05)
+        }
+
+        .hero-side {
+            display: grid;
+            gap: 16px
+        }
+
+        .media {
+            overflow: hidden;
+            border-radius: var(--radius2);
+            border: 1px solid var(--line);
+            background: var(--paper2);
+            height: 390px;
+            position: relative;
+        }
+
+        .media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media .tag {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .85);
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .mini {
+            padding: 16px
+        }
+
+        .mini h3 {
+            margin: 0 0 6px;
+            font-size: 16px
+        }
+
+        .mini p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14.5px
+        }
+
+        /* Sections */
+        section {
+            scroll-margin-top: 88px;
+            padding: 18px 0
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 12px 0 10px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 22px
+        }
+
+        .hint {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px
+        }
+
+        .cols-2 {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .cols-3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .panel {
+            padding: 18px
+        }
+
+        .panel p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .panel ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted)
+        }
+
+        .panel li {
+            margin: 6px 0
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 15px;
+        }
+
+        .gimg {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--paper2);
+            display: flex;
+            /* IMPORTANT */
+            flex-direction: column;
+        }
+
+        .gimg img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gimg .caption {
+            margin: 10px;
+        }
+
+        .gimg h4 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .gimg p {
+            margin: 0;
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .split-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: stretch;
+            margin-top: 14px;
+        }
+
+        .split-visual.reverse {
+            direction: rtl;
+        }
+
+        .split-visual.reverse>* {
+            direction: ltr;
+        }
+
+        /* Text side */
+        .text-column {
+            display: grid;
+            gap: 14px;
+        }
+
+        .info-card {
+            background: var(--cardbg);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        /* Image side */
+        .image-card {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--paper2);
+            box-shadow: var(--shadow);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 240px;
+            background: rgba(246, 248, 244, .95);
+            border-right: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .sidebar .nav {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 16px;
+            gap: 24px;
+        }
+
+        .sidebar .brand {
+            margin-bottom: 12px;
+        }
+
+        .sidebar .links {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .sidebar .links a {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+
+        .sidebar .links a:hover {
+            background: rgba(140, 190, 210, .15);
+        }
+
+        main.wrap {
+            max-width: var(--max);
+            margin-right: auto;
+            margin-left: calc(240px + (100vw - 240px - var(--max)) /2);
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .split-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .split-visual.reverse {
+                direction: ltr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            main.wrap {
+                margin-left: 0;
+            }
+
+            .sidebar .nav {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .sidebar .links {
+                display: none;
+            }
+
+            .menu-btn {
+                display: inline-flex;
+            }
+        }
+
+
+
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--line);
+            background: rgba(255, 255, 255, .75);
+            margin-top: 20px;
+        }
+
+        .foot {
+            max-width: var(--max);
+            margin: 0 auto;
+            margin-left: calc(240px + (100vw - 240px - var(--max)) /2);
+            margin-right: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+        }
+
+        code {
+            background: rgba(17, 24, 39, .06);
+            padding: 2px 6px;
+            border-radius: 8px
+        }
+
+        /* Mobile */
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .cols-2,
+            .cols-3 {
+                grid-template-columns: 1fr
+            }
+
+            .links {
+                display: none
+            }
+
+            .menu-btn {
+                display: inline-flex
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="sidebar">
+        <div class="nav">
+            <div class="brand">
+                <img src="images/logo.png" alt="Bee Logo" class="logo-img">
+                <span>Bee by Vız Vız</span>
+            </div>
+
+            <!-- Menu items requested by your screenshot -->
+            <nav class="links" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#facts">Facts</a>
+                <a href="#pop-culture">Pop-Culture</a>
+                <a href="#diet">Diet</a>
+                <a href="#mating">Mating</a>
+                <a href="#habitat">Habitat</a>
+                <a href="#classification">Scientific</a>
+                <a href="#anatomy">Biology</a>
+                <a href="#behavior">Behavior</a>
+                <a href="#communication">Communication</a>
+            </nav>
+
+            <button class="btn menu-btn" onclick="toggleMenu()">Menu</button>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- HERO -->
+        <div class="hero" id="home">
+            <div class="card hero-main">
+                <span class="pill">🐝 World of Bees</span>
+                <h1>Understanding Bees: diet, habitat, behavior, and more.</h1>
+                <p class="sub">
+                    Bees are small but highly influential insects in the natural world. They contribute to healthy
+                    ecosystems by feeding on flowers and enabling pollination. This website presents key information
+                    about bees, covering their diet, reproduction, habitat, biological structure, and social behavior.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="#facts"><span>Let's Learn!</span></a>
+                    <a class="btn" href="#gallery">Open Gallery</a>
+                </div>
+            </div>
+
+            <div class="hero-side">
+                <div class="media card">
+                    <!-- Replace with your own image file later -->
+                    <img src="images/hero.jpg" alt="Bee on a flower" />
+                </div>
+
+                <div class="card mini">
+                    <h3>Why Bees Matter</h3>
+                    <p>
+                        Bees support ecosystems by helping plants reproduce through pollination. In this website, you’ll
+                        find clear, structured information about bee diet, habitat, anatomy, reproduction, and behavior.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGE GALLERY -->
+        <section id="gallery">
+            <div class="section-head">
+                <div>
+                    <h2>Image Gallery</h2>
+                    <p class="hint">The image gallery showcases bees in their natural environments, highlighting their
+                        interaction with flowers, hives, and surrounding ecosystems. Visual observation helps support
+                        written information by illustrating physical features, behavior, and ecological roles.</p>
+                </div>
+            </div>
+
+            <div class="gallery">
+                <div class="gimg"><img src="images/gallery-1.jpg" alt="Bee photo 1">
+
+                    <div class="caption">
+                        <h4>Bee on a Flower</h4>
+                        <p>This image shows a bee feeding on a flower while collecting nectar and pollen. It highlights
+                            the close relationship between bees and flowering plants.</p>
+                    </div>
+                </div>
+                <div class="gimg">
+                    <img src="images/gallery-2.jpg" alt="Bee photo 2">
+
+                    <div class="caption">
+                        <h4>Pollination in Action</h4>
+                        <p>The photograph captures the pollination process as a bee transfers pollen between flowers.
+                            This activity plays a key role in plant reproduction and ecosystem stability.</p>
+                    </div>
+                </div>
+                <div class="gimg">
+                    <img src="images/gallery-3.jpg" alt="Bee photo 3">
+
+                    <div class="caption">
+                        <h4>Bee at Work</h4>
+                        <p>This image illustrates a bee actively foraging in its natural environment. It reflects the
+                            daily work bees perform to support their colony and produce honey.</p>
+                    </div>
+                </div>
+                <div class="gimg"><img src="images/gallery-4.jpg" alt="Bee photo 4">
+
+                    <div class="caption">
+                        <h4> Bee and Natural Habitat</h4>
+                        <p>The image presents a bee within its natural habitat, surrounded by vegetation. It emphasizes
+                            the importance of healthy environments for bee survival and biodiversity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p class="hint">
+                    Want to share your bee photos? Send them to <code>bee.lovers@vizviz.com</code> and we'll show
+                    them here!</p>
+            </div>
+        </section>
+
+        <section id="facts">
+            <div class="section-head">
+                <div>
+                    <h2>Miscellaneous Interesting Facts</h2>
+                    <p class="hint">Bees rely on a carefully balanced diet that supports both individual survival and
+                        the health of the entire colony. Their feeding habits are directly connected to plant life and
+                        seasonal changes in the environment.</p>
+                </div>
+            </div>
+
+            <div class="split-visual reverse">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>The Role of Bees in Nature</h3>
+                        <p>
+                            Bees are among the most productive and important creatures in nature. Honeybees, in
+                            particular, contribute to the continuity of ecosystems by enabling plant pollination, and
+                            they also produce valuable products consumed by humans, such as honey, propolis, and royal
+                            jelly. A bee colony consists of thousands of individuals, each with a specific role: the
+                            queen bee is responsible for laying eggs, worker bees maintain the hive and collect nectar,
+                            while drones mate with the queen. The way bees communicate flower locations through their
+                            dance language is one of the most fascinating examples of communication in the animal
+                            kingdom.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Remarkable Abilities of Bees</h3>
+                        <p>
+                            A single bee can produce only about one teaspoon of honey in its lifetime. This small amount
+                            shows that bees must visit tens of thousands of flowers for just a drop of honey. Moreover,
+                            when worker bees leave the hive, they navigate back using the Sun and the landscape; on
+                            cloudy days, they can even detect polarized light!
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Diversity of Bee Species</h3>
+                        <p>
+                            While some bee species live in colonies, others live alone. Solitary bees also contribute to
+                            pollination and visit a wide variety of flowers. Such rich diversity highlights how
+                            indispensable bees are for nature.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/facts.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <section id="pop-culture">
+            <div class="section-head">
+                <div>
+                    <h2>Popular Culture</h2>
+                    <p class="hint">Bees have become more than just essential creatures in nature; they are powerful
+                        symbols in popular culture. In art, music, and fashion, bees represent values like productivity,
+                        unity, and a deep connection to nature.</p>
+                </div>
+            </div>
+
+            <div class="split-visual">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Bees in the Art World</h3>
+                        <p>
+                            Bees have inspired countless works of art, from paintings to sculptures. Artists often
+                            portray bees as symbols of nature’s delicate balance and the cycle of life. These creations
+                            aim to combine aesthetic beauty with ecological awareness. </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Bees and Fashion Trends</h3>
+                        <p>
+                            In the fashion industry, bee motifs are frequently used to highlight themes of
+                            sustainability and a return to nature. Leading brands incorporate bee designs into their
+                            collections to promote environmental consciousness. This trend sends a strong message
+                            supporting eco-friendly lifestyles.</p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/pop.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- DIET INFORMATION -->
+        <section id="diet">
+            <div class="section-head">
+                <div>
+                    <h2>Diet Information</h2>
+                    <p class="hint">Bees rely on a carefully balanced diet that supports both individual survival and
+                        the health of the entire colony. Their feeding habits are directly connected to plant life and
+                        seasonal changes in the environment.</p>
+                </div>
+            </div>
+
+            <div class="split-visual reverse">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Nectar and Pollen</h3>
+                        <p>
+                            Nectar is the primary energy source for bees and is rich in natural sugars. Bees collect
+                            nectar from flowers and later convert it into honey for long-term storage. Pollen provides
+                            essential proteins, fats, vitamins, and minerals, especially important for the development
+                            of larvae and young bees.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Water and Hive Nutrition</h3>
+                        <p>
+                            In addition to nectar and pollen, bees collect water to regulate hive temperature and
+                            maintain humidity. Water is also used to dilute honey and support metabolic processes within
+                            the colony, making it a vital yet often overlooked part of their diet.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/diet.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- MATING & REPRODUCTION -->
+        <section id="mating">
+            <div class="section-head">
+                <div>
+                    <h2>Mating and Reproduction Information</h2>
+                    <p class="hint">Reproduction in bee colonies follows a highly organized biological system that
+                        ensures colony growth and continuity. Each member of the colony plays a distinct role in the
+                        reproductive process.</p>
+                </div>
+            </div>
+
+            <div class="split-visual">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Roles in Reproduction</h3>
+                        <p>
+                            The queen bee is responsible for laying eggs, sometimes thousands per day. Worker bees care
+                            for the eggs and larvae, while drones exist primarily to mate with queens from other
+                            colonies. This division of roles supports efficient reproduction.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Mating process</h3>
+                        <p>
+                            Mating usually occurs during flight, where a queen mates with several drones. After mating,
+                            the queen stores sperm and can fertilize eggs over a long period. This allows the colony to
+                            reproduce consistently without repeated mating events.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/mating.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMAL HABITAT -->
+        <section id="habitat">
+            <div class="section-head">
+                <div>
+                    <h2>Animal Habitat</h2>
+                    <p class="hint">Bees live in environments that provide access to flowering plants, clean water, and
+                        safe nesting spaces. Habitat quality plays a critical role in bee survival and population
+                        stability.</p>
+                </div>
+            </div>
+
+            <div class="split-visual reverse">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Natural habitats</h3>
+                        <p>
+                            Bees are commonly found in meadows, forests, gardens, and agricultural landscapes. Wild bees
+                            may nest in tree cavities, soil, or rock crevices, depending on the species and
+                            environmental conditions.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Human-Influenced Habitats</h3>
+                        <p>
+                            Managed bees often live in artificial hives provided by beekeepers. Urban gardens and farms
+                            can also serve as habitats, although pesticide use and habitat loss may negatively affect
+                            bee populations.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/habitat.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- SCIENTIFIC NAME & CLASSIFICATION -->
+        <section id="classification">
+            <div class="section-head">
+                <div>
+                    <h2>Scientific Name and Classification</h2>
+                    <p class="hint">Scientific classification allows bees to be studied, compared, and understood within
+                        the broader context of the animal kingdom. It provides a structured framework for biodiversity
+                        research.</p>
+                </div>
+            </div>
+
+            <div class="split-visual">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Taxonomic Classification</h3>
+                        <p>
+                            Bees belong to the insect order Hymenoptera, which also includes ants and wasps. One
+                            well-known species is the western honey bee, scientifically named Apis mellifera.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Importance of Classification</h3>
+                        <p>
+                            Classification helps scientists track species diversity, study evolutionary relationships,
+                            and develop conservation strategies. It also supports international research and
+                            environmental monitoring efforts.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/scientific.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- ANATOMY & BIOLOGY -->
+        <section id="anatomy">
+            <div class="section-head">
+                <div>
+                    <h2>Animal Anatomy and Biology</h2>
+                    <p class="hint">Bee anatomy is highly specialized and adapted to flight, feeding, and communication.
+                        Their biological structure allows them to perform complex ecological tasks efficiently.</p>
+                </div>
+            </div>
+
+            <div class="split-visual reverse">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Body Structure</h3>
+                        <p>
+                            A bee’s body consists of three main parts: the head, thorax, and abdomen. The head contains
+                            compound eyes and antennae, which support vision and sensory perception.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Biological Adaptations</h3>
+                        <p>
+                            Bees have specialized structures such as pollen baskets on their hind legs and wings
+                            designed for rapid flight. These adaptations enable bees to forage efficiently and transport
+                            resources back to the hive.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/biology.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMAL BEHAVIOR -->
+        <section id="behavior">
+            <div class="section-head">
+                <div>
+                    <h2>Animal Behavior</h2>
+                    <p class="hint">Bee behavior is shaped by strong social organization and communication systems.
+                        Their cooperative behavior is essential for colony survival and productivity.</p>
+                </div>
+            </div>
+
+            <div class="split-visual">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Communication Methods</h3>
+                        <p>
+                            Bees use movements such as the waggle dance to communicate the location of food sources.
+                            They also rely on chemical signals, called pheromones, to coordinate activities within the
+                            colony.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Social Organization</h3>
+                        <p>
+                            Worker bees perform tasks based on age, including cleaning cells, feeding larvae, guarding
+                            the hive, and foraging. This division of labor ensures efficiency and long-term colony
+                            success.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/behavior.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+        <section id="communication">
+            <div class="section-head">
+                <div>
+                    <h2>Animal Communications</h2>
+                    <p class="hint">Bees rely on advanced communication systems to coordinate tasks, protect the colony,
+                        and locate food sources. These signals help maintain order and efficiency within the hive.</p>
+                </div>
+            </div>
+
+            <div class="split-visual reverse">
+                <!-- TEXT COLUMN -->
+                <div class="text-column">
+                    <div class="info-card">
+                        <h3>Waggle Dance and Signals</h3>
+                        <p>The waggle dance allows bees to share the direction and distance of food sources with other
+                            members of the colony. In addition to movement-based signals, bees use sounds and vibrations
+                            to communicate hive conditions and needs.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3> Chemical and Physical Communication</h3>
+                        <p>Bees use pheromones to send alarms, coordinate tasks, and support queen control within the
+                            hive. Physical contact also enables rapid information exchange, especially during
+                            pollination activities or when facing external threats.
+                        </p>
+                    </div>
+                </div>
+                <!-- IMAGE COLUMN -->
+                <div class="image-card">
+                    <img src="images/com.jpg" alt="Bee collecting nectar">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="foot">
+            <div>© <span id="year"></span> Bee by Vız Vız</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <a>bee.lovers@vizviz.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function toggleMenu() {
+            const existing = document.getElementById("mobileMenu");
+            if (existing) { existing.remove(); return; }
+
+            const menu = document.createElement("div");
+            menu.id = "mobileMenu";
+            menu.style.position = "fixed";
+            menu.style.inset = "64px 18px auto 18px";
+            menu.style.padding = "12px";
+            menu.style.border = "1px solid #e5e7eb";
+            menu.style.borderRadius = "16px";
+            menu.style.background = "rgba(255,255,255,.95)";
+            menu.style.boxShadow = "0 18px 50px rgba(17,24,39,.12)";
+            menu.style.zIndex = "999";
+
+            menu.innerHTML = `
+        <div style="display:grid; gap:8px">
+          <a class="btn" href="#gallery" onclick="toggleMenu()">Image Gallery</a>
+          <a class="btn" href="#diet" onclick="toggleMenu()">Diet Information</a>
+          <a class="btn" href="#mating" onclick="toggleMenu()">Mating & Reproduction</a>
+          <a class="btn" href="#habitat" onclick="toggleMenu()">Animal Habitat</a>
+          <a class="btn" href="#classification" onclick="toggleMenu()">Scientific Name & Classification</a>
+          <a class="btn" href="#anatomy" onclick="toggleMenu()">Anatomy & Biology</a>
+          <a class="btn" href="#behavior" onclick="toggleMenu()">Animal Behavior</a>
+        </div>
+      `;
+            document.body.appendChild(menu);
+        }
+
+        window.addEventListener("click", (e) => {
+            const menu = document.getElementById("mobileMenu");
+            const btn = document.querySelector(".menu-btn");
+            if (!menu) return;
+            if (menu.contains(e.target) || btn.contains(e.target)) return;
+            menu.remove();
+        });
+    </script>
+</body>
+
+</html>
